@@ -221,6 +221,9 @@ const TAGS=['Wants quote','Send samples','Book demo','Decision maker','Call back
 const SLOTS=['10:00 AM','11:30 AM','1:30 PM','3:00 PM'];
 const BOOTHS=[];['A','B','C'].forEach((r,ri)=>{for(let i=0;i<6;i++)BOOTHS.push({id:r+(i+1),x:22+i*55,y:84+ri*92,w:47,h:62})});
 
+const MEM={};
+const ls={get(k){try{const v=localStorage.getItem(k);return v===null?(MEM[k]??null):v}catch(e){return MEM[k]??null}},
+ set(k,v){MEM[k]=v;try{localStorage.setItem(k,v)}catch(e){}},del(k){delete MEM[k];try{localStorage.removeItem(k)}catch(e){}}};
 const $=(s,r=document)=>r.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=p=>p+Math.random().toString(36).slice(2,9);
@@ -327,15 +330,15 @@ function seed(){
     {at:now-30*M,text:'Rachel Dunn registered (pending approval)'},{at:now-45*M,text:'Announcement published: Sponsor lunch & learn'},{at:now-60*M,text:'Booth C3 assigned to SwiftRoute Delivery'}]
   };
 }
-function load(){try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===3)return d}catch(e){}const d=seed();localStorage.setItem(KEY,JSON.stringify(d));return d}
+function load(){try{const d=JSON.parse(ls.get(KEY));if(d&&d.v===3)return d}catch(e){}const d=seed();ls.set(KEY,JSON.stringify(d));return d}
 let DB=load();
-const save=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+const save=()=>ls.set(KEY,JSON.stringify(DB));
 const log=t=>{DB.activity.unshift({at:Date.now(),text:t});DB.activity=DB.activity.slice(0,60)};
 
 /* ---------------- state ---------------- */
 const S={sheet:null,draft:{},reg:null,ui:{q:'',cat:'All',mapf:'all',lq:'',lt:'all',code:'',aq:''},offline:false,ann:{title:'',body:''},manual:{},bf:null,loginErr:''};
 const setPath=(o,p,v)=>{const k=p.split('.');let c=o;for(let i=0;i<k.length-1;i++)c=c[k[i]]??(c[k[i]]={});c[k[k.length-1]]=v};
-const sess=()=>localStorage.getItem(SKEY);
+const sess=()=>ls.get(SKEY);
 const me=()=>DB.users.find(u=>u.id===sess());
 const vend=id=>DB.vendors.find(v=>v.id===id);
 const att=id=>DB.users.find(u=>u.id===id);
@@ -356,9 +359,9 @@ function matches(a){
 }
 
 /* ---------------- routing ---------------- */
-function route(){const p=(location.hash||'#/').slice(2).split('/');return{area:p[0]||'',tab:p[1]||''}}
+function route(){const p=(location.hash||'#').slice(1).split('-');return{area:p[0]||'',tab:p[1]||''}}
 function go(h){if(location.hash===h)render();else location.hash=h}
-function homeFor(u){return u.role==='attendee'?'#/att/home':u.role==='vendor'?'#/ven/home':'#/adm/overview'}
+function homeFor(u){return u.role==='attendee'?'#att-home':u.role==='vendor'?'#ven-home':'#adm-overview'}
 function toast(t,err){const el=document.createElement('div');el.className='toast'+(err?' err':'');el.textContent=t;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 
 /* ---------------- shared UI bits ---------------- */
@@ -367,7 +370,7 @@ function topbar(u,label){
   return `<div class="top"><div class="brand">${logoMark()}<div>Sage Connect<small>${esc(label)}</small></div></div><button class="avatar" data-a="menu" aria-label="Account">${esc(ini(u.name))}</button></div>`;
 }
 function bottomNav(items,cur,prefix){
-  return `<nav class="nav">${items.map(i=>`<a href="#/${prefix}/${i.k}" class="${cur===i.k?'on':''}"><span class="navdot">${ic(i.i,22)}${i.b?`<span class="badge">${i.b}</span>`:''}</span>${i.l}</a>`).join('')}</nav>`;
+  return `<nav class="nav">${items.map(i=>`<a href="#${prefix}-${i.k}" class="${cur===i.k?'on':''}"><span class="navdot">${ic(i.i,22)}${i.b?`<span class="badge">${i.b}</span>`:''}</span>${i.l}</a>`).join('')}</nav>`;
 }
 const pill=(t,c='')=>`<span class="pill ${c}">${t}</span>`;
 const vlogo=(v,lg)=>`<div class="logo ${lg?'lg':''}" style="background:${v.color}">${esc(ini(v.name))}</div>`;
@@ -380,6 +383,7 @@ function vcard(v,opt={}){
 }
 function empty(icon,t){return `<div class="empty">${ic(icon,34)}<div>${t}</div></div>`}
 const csv=(rows)=>rows.map(r=>r.map(c=>{c=String(c??'');return /[",\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(',')).join('\r\n');
+function exportFile(name,text,n){S.sheet={type:'export',name,text,n};render()}
 function download(name,text){const b=new Blob(['﻿'+text],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}
 
 /* ---------------- LOGIN / REGISTER ---------------- */
@@ -445,12 +449,12 @@ function attHome(u){
   if(u.status==='rejected')banner=`<div class="banner red"><div><b>Registration not approved.</b> Contact the organizer for help.</div></div>`;
   return `<h1>Hi, ${esc(u.name.split(' ')[0])} 👋</h1>
   <div class="hero"><div class="pills" style="margin:0 0 8px">${pill(esc(DB.event.tag),'gold')}</div><h2>${esc(DB.event.name)}</h2><div class="sub" style="margin-top:4px">${esc(DB.event.date)} · ${esc(DB.event.time)}<br>${esc(DB.event.venue)}</div>
-   <div class="row" style="margin-top:14px"><a class="btn light" href="#/att/ticket">${ic('ticket',18)} ${u.status==='approved'?'My ticket':'Ticket status'}</a><a class="btn light" href="#/att/map">${ic('map',18)} Floor map</a></div></div>
+   <div class="row" style="margin-top:14px"><a class="btn light" href="#att-ticket">${ic('ticket',18)} ${u.status==='approved'?'My ticket':'Ticket status'}</a><a class="btn light" href="#att-map">${ic('map',18)} Floor map</a></div></div>
   ${banner}
   ${ann.length?`<div class="sec"><h3>From the organizer</h3></div>${ann.map(a=>`<div class="card"><div class="row" style="align-items:flex-start"><span style="color:var(--s600)">${ic('mega',20)}</span><div><b>${esc(a.title)}</b><div class="sub">${esc(a.body)}</div></div></div></div>`).join('')}`:''}
-  <div class="sec"><h3>Matched for you</h3><a class="more" href="#/att/vendors">All vendors</a></div>
+  <div class="sec"><h3>Matched for you</h3><a class="more" href="#att-vendors">All vendors</a></div>
   ${u.needs.length?`<p class="sub" style="margin:-4px 0 10px">Based on the needs you told us: ${u.needs.map(esc).join(', ')}</p>`:''}
-  ${m.length?m.map(x=>vcard(x.v,{why:x.why})).join(''):empty('search','Add what you\'re looking for in <a class="more" href="#/att/me">your profile</a> to get matches.')}
+  ${m.length?m.map(x=>vcard(x.v,{why:x.why})).join(''):empty('search','Add what you\'re looking for in <a class="more" href="#att-me">your profile</a> to get matches.')}
   ${mt.length?`<div class="sec"><h3>Your meetings</h3></div>${mt.map(x=>{const v=vend(x.vendorId);return `<div class="card row"><span style="color:var(--s600)">${ic('cal',22)}</span><div class="grow"><b>${esc(v.name)}</b><div class="sub">${esc(x.slot)} · Booth ${esc(v.booth||'TBD')}</div></div>${x.status==='confirmed'?pill('Confirmed',''):pill('Requested','gold')}</div>`}).join('')}`:''}
   `;
 }
@@ -490,7 +494,7 @@ function attTicket(u){
   return `<h1>My ticket</h1><div class="ticket" style="margin-top:10px"><div class="ticket-top"><div class="pills" style="margin:0 0 8px">${statusPill(u)}${u.checkedInAt?pill('Checked in · '+fmtT(u.checkedInAt),'gold'):''}</div><h2>${esc(DB.event.name)}</h2><div class="sub" style="color:#cfe3d6">${esc(DB.event.date)} · ${esc(DB.event.venue)}</div></div>
    <div class="ticket-body"><div class="qr">${qrSvg('HSC|'+u.code)}</div><div class="ticket-code">${esc(u.code)}</div><p class="sub" style="margin-top:6px">Show at the door. Let vendors scan it to connect.</p></div>
    <div class="ticket-perf"></div><div class="ticket-foot"><div><small>Attendee</small><b>${esc(u.name)}</b><div class="sub">${esc(u.business)}</div></div><div style="text-align:right"><small>License</small><b>${esc(u.license.split(' / ')[0])}</b></div></div></div>
-  <div class="banner green" style="margin-top:14px"><div>${ic('lock',18)}</div><div><b>Vendors who scan you receive:</b> name, business${shared.length?', '+shared.map(s=>s.toLowerCase()).join(', '):''}.<br><a class="more" href="#/att/me" style="font-weight:700;text-decoration:underline">Change what's shared</a></div></div>`;
+  <div class="banner green" style="margin-top:14px"><div>${ic('lock',18)}</div><div><b>Vendors who scan you receive:</b> name, business${shared.length?', '+shared.map(s=>s.toLowerCase()).join(', '):''}.<br><a class="more" href="#att-me" style="font-weight:700;text-decoration:underline">Change what's shared</a></div></div>`;
 }
 function attMe(u){
   const sharedWith=DB.leads.filter(l=>l.attendeeId===u.id&&synced(l));
@@ -513,7 +517,7 @@ function vendorSheet(id){
    <div class="card" style="box-shadow:none;border:1px solid var(--line)"><div class="share-line"><span class="k">Web</span>${esc(v.website)}</div><div class="share-line"><span class="k">Email</span>${esc(v.email)}</div><div class="share-line"><span class="k">Phone</span>${esc(v.phone)}</div></div>
    <div class="row wrap">${u.role==='attendee'?(mt?`<div class="btn block" style="cursor:default">${ic('cal',18)} Meeting ${mt.status==='confirmed'?'confirmed':'requested'} · ${esc(mt.slot)}</div>`:`<button class="btn primary grow" data-a="meetPick" data-id="${v.id}">${ic('cal',18)} Request meeting</button>`):''}
    ${u.role==='attendee'?`<button class="btn" data-a="bookmark" data-id="${v.id}" data-keep="1">${ic('star',18)} ${bm?'Saved':'Save'}</button>`:''}</div>
-   ${v.booth&&u.role==='attendee'?`<div class="sp"></div><a class="btn block" href="#/att/map" data-a="closeSheet">${ic('map',18)} Show booth ${v.booth} on map</a>`:''}`;
+   ${v.booth&&u.role==='attendee'?`<div class="sp"></div><a class="btn block" href="#att-map" data-a="closeSheet">${ic('map',18)} Show booth ${v.booth} on map</a>`:''}`;
 }
 function meetPickSheet(id){
   const v=vend(id);const taken=DB.meetings.filter(m=>m.vendorId===id).map(m=>m.slot);
@@ -533,11 +537,11 @@ function venHome(u,v){
   const ls=vLeads(v);const hot=ls.filter(l=>l.temp==='hot').length,todo=ls.filter(l=>!l.followed&&l.temp!=='cold').length;
   const ms=DB.meetings.filter(m=>m.vendorId===v.id).sort((a,b)=>b.at-a.at);const q=ls.filter(l=>l.queued).length;
   return `<h1>Hey, ${esc(u.name.split(' ')[0])}</h1><p class="sub">${esc(v.name)} · Booth ${esc(v.booth||'TBD')}</p>
-  <a class="btn primary block" href="#/ven/scan" style="padding:16px;font-size:16px;margin:12px 0">${ic('scan',22)} Scan an attendee</a>
+  <a class="btn primary block" href="#ven-scan" style="padding:16px;font-size:16px;margin:12px 0">${ic('scan',22)} Scan an attendee</a>
   ${q?`<div class="banner gold"><div>${ic('wifioff',18)}</div><div><b>${q} lead${q>1?'s':''} waiting to sync.</b> <button class="btn sm gold" data-a="sync">Sync now</button></div></div>`:''}
   <div class="stat-grid"><div class="stat"><b>${ls.length}</b><span>Leads captured</span></div><div class="stat"><b style="color:var(--red)">${hot}</b><span>Hot leads</span></div><div class="stat"><b>${todo}</b><span>To follow up</span></div><div class="stat"><b>${ms.length}</b><span>Meeting requests</span></div></div>
   ${ms.length?`<div class="sec"><h3>Meetings</h3></div>${ms.map(m=>{const a=att(m.attendeeId);return `<div class="card row"><div class="avatar">${esc(ini(a.name))}</div><div class="grow"><b>${esc(a.name)}</b><div class="sub">${esc(a.business)} · ${esc(m.slot)}</div></div>${m.status==='confirmed'?pill('Confirmed'):`<button class="btn sm primary" data-a="meetAccept" data-id="${m.id}">Accept</button>`}</div>`}).join('')}`:''}
-  <div class="sec"><h3>Recent leads</h3><a class="more" href="#/ven/leads">See all</a></div>
+  <div class="sec"><h3>Recent leads</h3><a class="more" href="#ven-leads">See all</a></div>
   ${ls.slice(0,4).map(leadRow).join('')||empty('scan','No leads yet. Scan your first attendee.')}`;
 }
 function leadRow(l){return `<button class="lead" data-a="openLead" data-id="${l.id}"><span class="avatar" style="width:40px;height:40px;font-size:13px">${esc(ini(l.name))}</span><span class="grow"><b><span class="temp ${l.temp}"></span>${esc(l.name)}</b><span class="sub" style="display:block">${esc(l.business)} · ${ago(l.at)}${l.by?' · '+esc(l.by):''}</span>${l.tags.length?`<span class="pills" style="margin-top:4px">${l.tags.slice(0,3).map(t=>pill(esc(t))).join('')}</span>`:''}</span>${l.queued?pill('Queued','gold'):l.followed?pill('Followed up','grey'):''}</button>`}
@@ -608,7 +612,7 @@ function viewAdmin(tab){
   const tabs=[['overview','Overview'],['approvals','Approvals'+(pend?` (${pend})`:'')],['checkin','Check-in'],['vendors','Vendors & booths'],['announce','Announcements'],['activity','Activity']];
   const cur=tabs.some(t=>t[0]===tab)?tab:'overview';
   const body={overview:admOverview,approvals:admApprovals,checkin:admCheckin,vendors:admVendors,announce:admAnnounce,activity:admActivity}[cur]();
-  return `<div class="shell wide">${topbar(u,'Organizer console · '+DB.event.name)}<div class="atabs">${tabs.map(([k,l])=>`<a href="#/adm/${k}" class="${cur===k?'on':''}">${l}</a>`).join('')}</div><div class="screen">${body}</div></div>`;
+  return `<div class="shell wide">${topbar(u,'Organizer console · '+DB.event.name)}<div class="atabs">${tabs.map(([k,l])=>`<a href="#adm-${k}" class="${cur===k?'on':''}">${l}</a>`).join('')}</div><div class="screen">${body}</div></div>`;
 }
 const attendees=()=>DB.users.filter(x=>x.role==='attendee');
 function bars(items){const mx=Math.max(1,...items.map(i=>i[1]));return items.map(([l,n])=>`<div class="bar-row"><span class="lbl" title="${esc(l)}">${esc(l)}</span><span class="bar"><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`).join('')}
@@ -618,10 +622,10 @@ function admOverview(){
   const byL=LICENSES.map(l=>[l,ap.filter(a=>a.license===l).length]).filter(x=>x[1]).sort((a,b)=>b[1]-a[1]);
   const pct=ap.length?Math.round(ci.length/ap.length*100):0;
   return `<div class="row wrap" style="margin:8px 0 14px"><div class="grow"><h1>Event overview</h1><p class="sub">${esc(DB.event.date)} · ${esc(DB.event.venue)}</p></div><button class="btn" data-a="exportAtt">${ic('download',16)} Attendee CSV</button><button class="btn" data-a="exportReport">${ic('download',16)} Event report</button></div>
-  <div class="stat-grid"><div class="stat"><b>${at.length}</b><span>Registered</span><br><em>${ap.length} approved</em></div><div class="stat"><b style="color:${pe.length?'#8a6414':'inherit'}">${pe.length}</b><span>Awaiting approval</span>${pe.length?`<br><a class="more" href="#/adm/approvals" style="font-size:12px;font-weight:700;color:var(--s700)">Review →</a>`:''}</div><div class="stat"><b>${ci.length}</b><span>Checked in</span><br><em>${pct}% of approved</em></div><div class="stat"><b>${leads.length}</b><span>Leads captured</span><br><em>${new Set(leads.map(l=>l.vendorId)).size} vendors scanning</em></div><div class="stat"><b>${DB.meetings.length}</b><span>Meetings booked</span></div></div>
+  <div class="stat-grid"><div class="stat"><b>${at.length}</b><span>Registered</span><br><em>${ap.length} approved</em></div><div class="stat"><b style="color:${pe.length?'#8a6414':'inherit'}">${pe.length}</b><span>Awaiting approval</span>${pe.length?`<br><a class="more" href="#adm-approvals" style="font-size:12px;font-weight:700;color:var(--s700)">Review →</a>`:''}</div><div class="stat"><b>${ci.length}</b><span>Checked in</span><br><em>${pct}% of approved</em></div><div class="stat"><b>${leads.length}</b><span>Leads captured</span><br><em>${new Set(leads.map(l=>l.vendorId)).size} vendors scanning</em></div><div class="stat"><b>${DB.meetings.length}</b><span>Meetings booked</span></div></div>
   <div class="sec"><h3>Check-in progress</h3></div><div class="card"><div class="row"><b>${ci.length} / ${ap.length}</b><span class="sub">approved attendees on site</span></div><div class="sp"></div><div class="progress"><i style="width:${pct}%"></i></div></div>
   <div class="grid2"><div><div class="sec"><h3>Leads by vendor</h3></div><div class="card">${bars(byV)}</div></div><div><div class="sec"><h3>Attendees by license type</h3></div><div class="card">${bars(byL)}</div></div></div>
-  <div class="sec"><h3>Latest activity</h3><a class="more" href="#/adm/activity">View all</a></div><div class="card">${DB.activity.slice(0,5).map(a=>`<div class="act"><time>${fmtT(a.at)}</time><div>${esc(a.text)}</div></div>`).join('')}</div>
+  <div class="sec"><h3>Latest activity</h3><a class="more" href="#adm-activity">View all</a></div><div class="card">${DB.activity.slice(0,5).map(a=>`<div class="act"><time>${fmtT(a.at)}</time><div>${esc(a.text)}</div></div>`).join('')}</div>
   <div class="row" style="justify-content:flex-end"><button class="btn sm" data-a="reset">${ic('refresh',14)} Reset demo data</button></div>`;
 }
 function admApprovals(){
@@ -663,6 +667,8 @@ function sheetHtml(){
   else if(s.type==='meet')inner=meetPickSheet(s.id);
   else if(s.type==='lead')inner=leadSheet(s.id);
   else if(s.type==='manual')inner=manualSheet();
+  else if(s.type==='confirmReset')inner=`<h2>Reset demo data?</h2><p class="sub" style="margin:6px 0 16px">This restores the sample event: attendees, vendors, leads and approvals go back to their starting state.</p><div class="row"><button class="btn danger grow" data-a="doReset">Reset</button><button class="btn" data-a="closeSheet">Cancel</button></div>`;
+  else if(s.type==='export')inner=`<h2>Export ready</h2><p class="sub">${s.n} row${s.n===1?'':'s'} · opens in Excel or Google Sheets</p><div class="sp"></div><div class="row"><button class="btn primary grow" data-a="dlFile">${ic('download',16)} Download CSV</button><button class="btn" data-a="copyCsv">Copy</button></div><textarea id="csvbox" class="inp" readonly style="font-family:ui-monospace,Menlo,monospace;font-size:11.5px;height:170px;margin-top:12px;white-space:pre">${esc(s.text)}</textarea><div class="sp"></div><button class="btn block" data-a="closeSheet">Done</button>`;
   else if(s.type==='menu'){const u=me();inner=`<div class="row"><div class="avatar" style="width:48px;height:48px">${esc(ini(u.name))}</div><div class="grow"><b>${esc(u.name)}</b><div class="sub">${esc(u.email)} · ${u.role==='admin'?'Admin':u.role[0].toUpperCase()+u.role.slice(1)}</div></div></div>
    <div class="sec"><h3><span class="demo-tag">Demo</span> &nbsp;Switch role instantly</h3></div>
    ${[['attendee','ticket','Attendee'],['vendor','scan','Vendor'],['admin','bars','Admin']].map(([r,i,l])=>`<button class="tile" data-a="demo" data-role="${r}"><span class="role-ic">${ic(i)}</span><b class="grow">${l}</b>${u.role===r?pill('Current'):''}</button>`).join('')}
@@ -688,7 +694,7 @@ function render(){
 window.addEventListener('hashchange',()=>{S.sheet=null;stopCam();render()});
 
 /* ---------------- actions ---------------- */
-function loginAs(id){localStorage.setItem(SKEY,id);S.sheet=null;S.loginErr='';S.reg=null;go(homeFor(me()))}
+function loginAs(id){ls.set(SKEY,id);S.sheet=null;S.loginErr='';S.reg=null;go(homeFor(me()))}
 function openLeadSheet(l,extra){S.draft={note:l.note,tags:[...l.tags],temp:l.temp,followed:l.followed};S.sheet={type:'lead',id:l.id,...extra};render()}
 function doScan(code){
   const v=myVendor();code=String(code||'').trim().toUpperCase().replace(/^HSC\|/,'');
@@ -727,19 +733,20 @@ function mic(){
 }
 const A={
   demo(d){const u=DB.users.find(x=>x.role===d.role&&(x.role!=='attendee'||x.id==='a1'));if(u)loginAs(u.id)},
-  logout(){localStorage.removeItem(SKEY);S.sheet=null;S.reg=null;go('#/')},
+  logout(){ls.del(SKEY);S.sheet=null;S.reg=null;go('#login')},
   menu(){S.sheet={type:'menu'};render()},
   overlay(d,el,e){if(e.target===el){stopCam();S.sheet=null;render()}},
   closeSheet(){S.sheet=null;render()},
-  reset(){if(!confirm('Reset all demo data?'))return;localStorage.removeItem(KEY);DB=load();S.sheet=null;S.bf=null;const u=me();if(!u)localStorage.removeItem(SKEY);toast('Demo data reset');render()},
-  startReg(){S.reg=regInit();S.regErr='';go('#/register')},
+  reset(){S.sheet={type:'confirmReset'};render()},
+  doReset(){ls.del(KEY);DB=load();S.sheet=null;S.bf=null;S.offline=false;toast('Demo data reset');render()},
+  startReg(){S.reg=regInit();S.regErr='';go('#register')},
   regNext(){S.regErr='';const r=S.reg;if(r.step===1&&DB.users.some(u=>u.email.toLowerCase()===r.email.toLowerCase())){S.regErr='That email is already registered. Sign in instead.';render();return}r.step++;render();const s=$('.screen');if(s)s.scrollTop=0},
   regBack(){if(S.reg.step>1){S.reg.step--;render()}else A.logout()},
   regNeed(d){const n=S.reg.needs,i=n.indexOf(d.c);i<0?n.push(d.c):n.splice(i,1);render()},
   regSubmit(){const r=S.reg;const n=DB.users.filter(x=>x.role==='attendee').length+1;
     const u={id:uid('a'),role:'attendee',name:r.name,email:r.email,phone:r.phone,pw:r.pw,title:r.title,business:r.business,license:r.license,licenseNo:r.licenseNo,needs:r.needs,freeText:r.freeText,consent:r.consent,status:'pending',code:'HS-'+(Math.random().toString(36).slice(2,6)).toUpperCase(),checkedInAt:null,createdAt:Date.now()};
     DB.users.push(u);log(`${u.name} registered (pending approval)`);save();S.reg=null;loginAs(u.id);toast('Registration submitted')},
-  approveMe(){const u=me();u.status='approved';log(`${u.name} approved`);save();toast('Approved. Your ticket is ready');go('#/att/ticket')},
+  approveMe(){const u=me();u.status='approved';log(`${u.name} approved`);save();toast('Approved. Your ticket is ready');go('#att-ticket')},
   cat(d){S.ui.cat=d.c;render()},
   mapf(d){S.ui.mapf=d.f;render()},
   booth(d){const v=DB.vendors.find(x=>x.booth===d.id);if(v){S.sheet={type:'vendor',id:v.id};render()}else toast('Booth '+d.id+' is open')},
@@ -770,7 +777,7 @@ const A={
     DB.leads.push(l);log(`${v.name} added a manual lead`);save();openLeadSheet(l,{isNew:true})},
   exportLeads(){const v=myVendor();const rows=[['Name','Company','Title','Email','Phone','License','Interest','Tags','Notes','Scanned by','Scanned at','Followed up']];
     vLeads(v).forEach(l=>rows.push([l.name,l.business,l.title||'',l.email||'',l.phone||'',l.license||'',l.temp,l.tags.join('; '),l.note,l.by||'',new Date(l.at).toLocaleString(),l.followed?'Yes':'No']));
-    download(v.name.replace(/\W+/g,'-').toLowerCase()+'-leads.csv',csv(rows));toast('Exported '+(rows.length-1)+' leads')},
+    exportFile(v.name.replace(/\W+/g,'-').toLowerCase()+'-leads.csv',csv(rows),rows.length-1)},
   bfCat(d){const c=S.bf.cats,i=c.indexOf(d.c);i<0?c.push(d.c):c.splice(i,1);render()},
   saveBooth(){const v=myVendor(),b=S.bf;Object.assign(v,{tagline:b.tagline,desc:b.desc,website:b.website,email:b.email,cats:b.cats.length?b.cats:v.cats});log(`${v.name} updated its booth profile`);save();toast('Profile updated. Attendees see it now');render()},
   /* admin */
@@ -783,8 +790,11 @@ const A={
   sponsor(d,el){const v=vend(d.id);v.sponsor=el.checked;log(`${v.name} ${v.sponsor?'marked':'removed as'} featured sponsor`);save();render()},
   postAnn(){const a=S.ann;if(!a.title){toast('Add a title','err');return}DB.announcements.unshift({id:uid('n'),title:a.title,body:a.body,at:Date.now()});log('Announcement published: '+a.title);S.ann={title:'',body:''};save();toast('Published to all attendees');render()},
   delAnn(d){DB.announcements=DB.announcements.filter(x=>x.id!==d.id);save();render()},
-  exportAtt(){const rows=[['Name','Business','Title','License','Status','Checked in','Email','Phone']];attendees().forEach(a=>rows.push([a.name,a.business,a.title,a.license,a.status,a.checkedInAt?fmtT(a.checkedInAt):'',a.email,a.phone||'']));download('attendees.csv',csv(rows));toast('Exported')},
-  exportReport(){const rows=[['Vendor','Booth','Leads captured','Hot leads','Meetings']];DB.vendors.forEach(v=>{const l=DB.leads.filter(x=>x.vendorId===v.id&&synced(x));rows.push([v.name,v.booth,l.length,l.filter(x=>x.temp==='hot').length,DB.meetings.filter(m=>m.vendorId===v.id).length])});download('event-report.csv',csv(rows));toast('Report exported')}
+  exportAtt(){const rows=[['Name','Business','Title','License','Status','Checked in','Email','Phone']];attendees().forEach(a=>rows.push([a.name,a.business,a.title,a.license,a.status,a.checkedInAt?fmtT(a.checkedInAt):'',a.email,a.phone||'']));exportFile('attendees.csv',csv(rows),rows.length-1)},
+  exportReport(){const rows=[['Vendor','Booth','Leads captured','Hot leads','Meetings']];DB.vendors.forEach(v=>{const l=DB.leads.filter(x=>x.vendorId===v.id&&synced(x));rows.push([v.name,v.booth,l.length,l.filter(x=>x.temp==='hot').length,DB.meetings.filter(m=>m.vendorId===v.id).length])});exportFile('event-report.csv',csv(rows),rows.length-1)},
+  dlFile(){try{download(S.sheet.name,S.sheet.text);toast('Download started')}catch(e){toast('Download blocked. Use Copy instead','err')}},
+  copyCsv(){const t=S.sheet.text;const fb=()=>{const b=$('#csvbox');if(b){b.focus();b.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select the text and copy','err')}}};
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('Copied to clipboard'),fb)}else fb()}
 };
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-a]');if(!el)return;
@@ -812,7 +822,6 @@ document.addEventListener('submit',e=>{
   loginAs(u.id);
 });
 window.addEventListener('storage',e=>{if(e.key===KEY){const a=document.activeElement;if(a&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)||S.sheet)return;DB=load();render()}});
-if(!location.hash)location.hash='#/';
 render();
 })();
 </script>
