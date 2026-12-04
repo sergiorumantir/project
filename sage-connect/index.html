@@ -4,17 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Hiii Sage Connect</title>
-<meta name="theme-color" content="#2f5d46">
+<meta name="theme-color" content="#2f7a33">
+<link rel="icon" type="image/png" href="assets/logo-icon.png">
 <style>
 :root{
-  --s900:#17302a;--s800:#1f3d32;--s700:#2f5d46;--s600:#3f7358;--s500:#5b8a6e;--s300:#a9c7b3;--s200:#d3e3d8;--s100:#e6f0e9;--s50:#f4f8f5;
+  --s900:#0f1a12;--s800:#1c4a25;--s700:#2f7a33;--s600:#3f9140;--s500:#5fa845;--s300:#bcdca3;--s200:#d9ecc7;--s100:#eaf5df;--s50:#f6faf0;
+  --lime:#8bc43f;--lime-bg:#eef7d9;--lime-ink:#456a12;
   --gold:#d9a441;--gold-bg:#fbf2dc;--red:#c2543d;--red-bg:#fbe9e4;--blue:#4f7a99;--blue-bg:#e5eef4;
-  --ink:#16231d;--mute:#667a6f;--line:#e1e9e3;--bg:#f7f9f7;--card:#fff;
-  --r:16px;--shadow:0 1px 2px rgba(23,48,42,.06),0 4px 14px rgba(23,48,42,.07);
+  --ink:#111a13;--mute:#657567;--line:#e4eadf;--bg:#f6f8f3;--card:#fff;
+  --r:16px;--shadow:0 1px 2px rgba(15,26,18,.05),0 6px 18px rgba(15,26,18,.06);
 }
+@font-face{font-family:"Figtree";src:url(assets/figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%}
-body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#dfe8e1;font-size:15px;line-height:1.4}
+body{font-family:"Figtree",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:#e4ebdc;font-size:15px;line-height:1.4}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 a{color:inherit;text-decoration:none}
@@ -22,23 +25,26 @@ h1,h2,h3,h4,p{margin:0}
 #app{min-height:100%;display:flex;justify-content:center;align-items:flex-start}
 .shell{position:relative;width:100%;max-width:430px;height:100dvh;background:var(--bg);display:flex;flex-direction:column;overflow:hidden}
 @media(min-width:600px){
-  .shell.phone{margin:20px auto;height:min(880px,calc(100dvh - 40px));border-radius:34px;box-shadow:0 20px 60px rgba(23,48,42,.28),0 0 0 8px #101c17}
+  .shell.phone{margin:20px auto;height:min(880px,calc(100dvh - 40px));border-radius:34px;box-shadow:0 24px 70px rgba(15,26,18,.30),0 0 0 8px #0f1a12}
 }
-.shell.wide{max-width:1200px;height:auto;min-height:100dvh;overflow:visible;background:var(--bg)}
-@media(min-width:1240px){.shell.wide{margin:18px auto;min-height:calc(100dvh - 36px);border-radius:22px;box-shadow:0 10px 40px rgba(23,48,42,.18)}}
+.shell.wide{max-width:1360px;height:auto;min-height:100dvh;overflow:visible;background:var(--bg)}
+@media(min-width:1240px){.shell.wide{margin:18px auto;min-height:calc(100dvh - 36px);border-radius:22px;box-shadow:0 10px 40px rgba(15,26,18,.16);overflow:clip}}
 .top{display:flex;align-items:center;justify-content:space-between;padding:14px 16px 10px;background:var(--bg)}
-.brand{display:flex;align-items:center;gap:9px;font-weight:700;letter-spacing:-.01em}
+.brand{display:flex;align-items:center;gap:0;font-weight:700;letter-spacing:-.01em}
 .brand small{display:block;font-weight:500;color:var(--mute);font-size:11.5px;letter-spacing:0;margin-top:-1px}
 .logo-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(145deg,var(--s600),var(--s800));display:grid;place-items:center;color:#fff}
 .avatar{width:38px;height:38px;border-radius:50%;background:var(--s200);color:var(--s800);font-weight:700;font-size:13px;display:grid;place-items:center}
 .screen{flex:1;overflow-y:auto;padding:4px 16px 24px;-webkit-overflow-scrolling:touch}
 .wide .screen{overflow:visible;padding:8px 24px 40px}
 .nav{display:flex;background:#fff;border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom))}
-.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11px;font-weight:600;color:var(--mute);border-radius:12px}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;font-size:11.5px;font-weight:600;color:var(--mute);border-radius:12px}
 .nav a.on{color:var(--s700)}
 .nav a.on svg{stroke:var(--s700)}
 .nav a .navdot{position:relative}
 .nav a .badge{position:absolute;top:-4px;right:-9px;background:var(--red);color:#fff;border-radius:9px;font-size:10px;padding:0 5px;line-height:15px;font-weight:700}
+.logo-img{display:block;width:auto;mix-blend-mode:multiply}
+.prod{font-weight:800;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--s700);background:var(--s100);padding:3px 7px;border-radius:7px;margin-left:9px}
+:focus-visible{outline:3px solid rgba(139,196,63,.6);outline-offset:2px}
 svg.i{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
 h1{font-size:24px;letter-spacing:-.02em}
 h2{font-size:19px;letter-spacing:-.015em}
@@ -47,13 +53,15 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .sec .more{font-size:13px;color:var(--s700);font-weight:600}
 .sub{color:var(--mute);font-size:13.5px}
 .card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px;margin-bottom:12px}
-.hero{background:linear-gradient(150deg,var(--s700),var(--s900));color:#fff;border-radius:20px;padding:18px;margin:6px 0 4px;position:relative;overflow:hidden}
-.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,.07)}
+.hero{background:linear-gradient(150deg,#3f9140 0%,#256a30 55%,#173f22 100%);color:#fff;border-radius:22px;padding:20px;margin:8px 0 4px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-50px;top:-70px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(139,196,63,.6),rgba(139,196,63,0) 70%);pointer-events:none}
+.hero>*{position:relative;z-index:1}
+.motif{position:absolute!important;right:-6px;bottom:-12px;width:150px;fill:#fff;opacity:.11;pointer-events:none;z-index:0!important}
 .hero h2{color:#fff;font-size:20px}
-.hero .sub{color:#cfe3d6}
+.hero .sub{color:#d9efc2}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:11px 16px;border-radius:13px;font-weight:650;font-size:14.5px;background:var(--s100);color:var(--s800);transition:transform .08s}
 .btn:active{transform:scale(.97)}
-.btn.primary{background:var(--s700);color:#fff}
+.btn.primary{background:var(--s700);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 3px 8px rgba(47,122,51,.28)}
 .btn.light{background:#fff;color:var(--s800)}
 .btn.danger{background:var(--red-bg);color:var(--red)}
 .btn.gold{background:var(--gold);color:#3b2a05}
@@ -66,6 +74,7 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .sp{height:10px}
 .pill{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;font-weight:650;padding:3px 9px;border-radius:20px;background:var(--s100);color:var(--s700);white-space:nowrap}
 .pill.gold{background:var(--gold-bg);color:#8a6414}
+.pill.lime{background:var(--lime-bg);color:var(--lime-ink)}
 .pill.red{background:var(--red-bg);color:var(--red)}
 .pill.blue{background:var(--blue-bg);color:var(--blue)}
 .pill.grey{background:#eef1ef;color:var(--mute)}
@@ -77,8 +86,13 @@ h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--mute
 .logo.lg{width:60px;height:60px;border-radius:17px;font-size:20px}
 .vname{font-weight:700;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .vtag{color:var(--mute);font-size:13.5px;margin-top:1px}
-.why{margin-top:8px;font-size:12.5px;color:var(--s700);background:var(--s50);border-radius:9px;padding:6px 9px}
-.why div+div{margin-top:2px}
+.why{margin-top:8px;font-size:12.5px;color:var(--s700);font-weight:650;display:flex;align-items:center;gap:5px}
+.why svg{stroke:var(--s600);stroke-width:2.6;flex:none}
+.why>span:first-of-type{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.why .more1{white-space:nowrap;flex:none}
+.why .more1{color:var(--mute);font-weight:600}
+.why-box{background:var(--s50);border-radius:12px;padding:10px 12px;font-size:13.5px;color:var(--s800);margin-top:14px}
+.why-box div{margin-top:3px}
 .bm{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:var(--mute);flex:none}
 .bm.on{color:var(--gold)}
 .bm.on svg{fill:var(--gold)}
@@ -118,19 +132,30 @@ textarea.inp{resize:vertical;min-height:84px}
 .stat b{display:block;font-size:28px;letter-spacing:-.02em;line-height:1.1}
 .stat span{font-size:12.5px;color:var(--mute);font-weight:600}
 .stat em{font-style:normal;font-size:12px;color:var(--s600);font-weight:700}
-.login-bg{background:linear-gradient(170deg,var(--s800),var(--s900) 62%);color:#fff;padding:36px 22px 26px;position:relative;overflow:hidden}
-.login-bg:after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.06)}
-.login-bg h1{color:#fff;font-size:28px;margin-top:14px}
-.login-bg p{color:#bcd5c4;margin-top:6px}
+.login{flex:1;overflow-y:auto;background:var(--bg)}
+.login-hero{padding:38px 24px 26px;background:radial-gradient(120% 85% at 100% 0%,#e0f1c4 0%,rgba(224,241,196,0) 62%),#fff;position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.login-hero>*{position:relative;z-index:1}
+.login-hero h1{font-size:28px;line-height:1.1;margin-top:26px;letter-spacing:-.03em;font-weight:800}
+.login-hero .tag{margin-top:12px;font-weight:800;color:var(--s700);font-size:12px;letter-spacing:.16em;text-transform:uppercase}
+.login-hero .motif{fill:var(--lime);opacity:.22;right:22px;top:30px;bottom:auto;width:104px}
+.login-body{padding:18px 18px 28px}
+.demo-panel{background:var(--s50);border:1.5px dashed var(--s300);border-radius:20px;padding:14px 14px 6px;margin-top:20px}
+.demo-panel .role-card{box-shadow:0 1px 2px rgba(15,26,18,.06)}
+.evt-chip{display:inline-flex;align-items:center;gap:7px;margin-top:16px;background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px 12px 6px 9px;font-size:12.5px;font-weight:650;color:var(--mute)}
+.evt-chip svg{stroke:var(--s600)}
 .role-card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:12px 13px;margin-bottom:9px;box-shadow:var(--shadow);width:100%;text-align:left}
 .role-card:active{background:var(--s50)}
-.role-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--s100);color:var(--s700);flex:none}
+.role-ic{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:var(--lime-bg);color:var(--s700);flex:none}
+.role-card .role-ic{color:var(--s700)}
+.role-card .chev{margin-left:auto;font-size:22px;color:var(--s300);line-height:1}
 .role-card b{display:block}
 .role-card span{font-size:12.5px;color:var(--mute)}
 .divider{display:flex;align-items:center;gap:10px;color:var(--mute);font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin:18px 0 12px}
 .divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--line)}
 .ticket{background:#fff;border-radius:24px;box-shadow:var(--shadow);overflow:hidden;position:relative}
-.ticket-top{background:linear-gradient(150deg,var(--s700),var(--s900));color:#fff;padding:18px 18px 16px}
+.ticket-brand{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 12px;background:#fff}
+.ticket-top{background:linear-gradient(150deg,#3f9140 0%,#256a30 60%,#173f22 100%);color:#fff;padding:18px 18px 18px;position:relative;overflow:hidden}
+.ticket-top>*{position:relative;z-index:1}
 .ticket-top h2{color:#fff}
 .ticket-body{padding:20px;text-align:center}
 .qr{width:210px;height:210px;margin:0 auto;padding:12px;background:#fff;border:1.5px solid var(--line);border-radius:18px}
@@ -156,11 +181,12 @@ textarea.inp{resize:vertical;min-height:84px}
 #toast{position:fixed;left:50%;top:16px;transform:translateX(-50%);z-index:99;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
 .toast{background:var(--s900);color:#fff;padding:11px 16px;border-radius:14px;font-weight:600;font-size:14px;box-shadow:0 8px 24px rgba(0,0,0,.25);animation:up .2s;max-width:88vw;text-align:center}
 .toast.err{background:var(--red)}
-.vf{position:relative;aspect-ratio:1/1;max-height:290px;margin:0 auto;border-radius:22px;background:radial-gradient(circle at 50% 40%,#2c4a3c,#10201a);overflow:hidden;display:grid;place-items:center}
+.vf{position:relative;aspect-ratio:1/1;max-height:290px;margin:0 auto;border-radius:22px;background:radial-gradient(circle at 50% 40%,#26382a,#0d150e);overflow:hidden;display:grid;place-items:center}
 .vf .corner{position:absolute;width:38px;height:38px;border:4px solid var(--gold);border-radius:8px}
+.corner{border-color:var(--lime)!important}
 .corner.tl{left:22px;top:22px;border-right:0;border-bottom:0}.corner.tr{right:22px;top:22px;border-left:0;border-bottom:0}
 .corner.bl{left:22px;bottom:22px;border-right:0;border-top:0}.corner.br{right:22px;bottom:22px;border-left:0;border-top:0}
-.laser{position:absolute;left:30px;right:30px;height:2px;background:linear-gradient(90deg,transparent,#ffd374,transparent);box-shadow:0 0 14px #ffd374;animation:laser 2.2s ease-in-out infinite}
+.laser{position:absolute;left:30px;right:30px;height:2px;background:linear-gradient(90deg,transparent,#b6e26a,transparent);box-shadow:0 0 14px #8bc43f;animation:laser 2.2s ease-in-out infinite}
 @keyframes laser{0%,100%{top:26%}50%{top:74%}}
 .vf-hint{color:#bcd5c4;font-weight:600;font-size:13.5px;text-align:center;padding:0 40px}
 .tile{display:flex;align-items:center;gap:11px;background:#fff;border-radius:14px;padding:10px 12px;box-shadow:var(--shadow);margin-bottom:8px;width:100%;text-align:left}
@@ -180,7 +206,30 @@ textarea.inp{resize:vertical;min-height:84px}
 .empty{text-align:center;color:var(--mute);padding:28px 10px}
 .empty svg{opacity:.5;margin-bottom:6px}
 /* admin */
-.atabs{display:flex;gap:4px;padding:0 24px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg);position:sticky;top:0;z-index:5}
+.shell.wide.adm{display:flex;flex-direction:row;align-items:stretch}
+.side{width:248px;flex:none;background:#fff;border-right:1px solid var(--line);padding:22px 14px 16px;display:flex;flex-direction:column;gap:20px;position:sticky;top:0;height:100dvh;align-self:flex-start}
+.side-brand{padding:0 8px;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.side-brand .prod{margin-left:0}
+.side nav{display:flex;flex-direction:column;gap:3px}
+.side nav a{display:flex;align-items:center;gap:11px;padding:10px 12px;border-radius:12px;font-weight:650;color:var(--mute);font-size:14.5px}
+.side nav a:hover{background:var(--s50)}
+.side nav a.on{background:var(--s100);color:var(--s800)}
+.side nav a.on svg{stroke:var(--s700)}
+.cnt{margin-left:auto;background:var(--gold);color:#3b2a05;border-radius:10px;font-size:11.5px;font-weight:800;padding:1px 8px}
+.side-foot{margin-top:auto;display:flex;flex-direction:column;gap:12px}
+.evt{background:linear-gradient(150deg,#3f9140,#1f5a2b);color:#fff;border-radius:14px;padding:12px 13px;font-size:12.5px;position:relative;overflow:hidden}
+.evt>*{position:relative;z-index:1}
+.evt b{display:block;font-size:14px;margin:2px 0}
+.evt small{opacity:.8;text-transform:uppercase;letter-spacing:.08em;font-weight:800;font-size:10.5px}
+.side-user{display:flex;gap:10px;align-items:center;text-align:left;padding:8px;border-radius:12px;width:100%}
+.side-user:hover{background:var(--s50)}
+.side-user small{display:block;color:var(--mute);font-size:12px}
+.main{flex:1;min-width:0}
+.main .screen{padding:26px 34px 56px}
+.mtop{display:none;position:sticky;top:0;z-index:6;background:var(--bg)}
+@media(max-width:899px){.side{display:none}.mtop{display:block}.main .screen{padding:8px 16px 40px}}
+@media(min-width:1240px){.side{top:18px;height:calc(100dvh - 36px)}}
+.atabs{display:flex;gap:4px;padding:0 16px;border-bottom:1px solid var(--line);overflow-x:auto;background:var(--bg)}
 .atabs a{padding:12px 14px;font-weight:650;color:var(--mute);border-bottom:3px solid transparent;white-space:nowrap;font-size:14px}
 .atabs a.on{color:var(--s700);border-color:var(--s600)}
 .grid2{display:grid;grid-template-columns:1fr;gap:14px}
@@ -259,6 +308,8 @@ const ICON={
  users:'<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
  ext:'<path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>'
 };
+const iii=()=>`<svg class="motif" viewBox="0 0 100 62" aria-hidden="true">${[0,1,2].map(i=>`<circle cx="${19+i*31}" cy="11" r="9.5"/><rect x="${9.5+i*31}" y="26" width="19" height="34" rx="9.5"/>`).join('')}</svg>`;
+const logoFull=(h=26)=>`<img class="logo-img" src="assets/logo-full.png" alt="Hiii Sage" style="height:${h}px">`;
 const ic=(n,s=22)=>`<svg class="i" width="${s}" height="${s}" viewBox="0 0 24 24">${ICON[n]||''}</svg>`;
 
 /* ---------------- seed data ---------------- */
@@ -268,7 +319,7 @@ function seed(){
   const V=(id,name,tagline,desc,cats,serves,booth,sponsor,color,site)=>({id,name,tagline,desc,cats,serves,booth,sponsor,color,website:site+'.example',email:'hello@'+site+'.example',phone:'(555) 010-'+(1000+parseInt(id.slice(1))*37)});
   const L=LICENSES;
   const vendors=[
-   V('v1','PackRight Packaging','Child-resistant, compliant packaging','Custom-printed, state-compliant packaging with low minimums. Pouches, jars, pre-roll tubes and labels, with 10-day turnaround.',['Packaging & Labels','Branding & Design'],[L[0],L[1],L[2]],'A1',true,'#2f5d46','packright'),
+   V('v1','PackRight Packaging','Child-resistant, compliant packaging','Custom-printed, state-compliant packaging with low minimums. Pouches, jars, pre-roll tubes and labels, with 10-day turnaround.',['Packaging & Labels','Branding & Design'],[L[0],L[1],L[2]],'A1',true,'#2f7a33','packright'),
    V('v2','ComplyStack','Compliance reporting without the headache','Seed-to-sale reporting, audit-ready records and license renewal reminders in one dashboard built for small operators.',['Compliance & Software'],[L[0],L[1],L[2],L[3],L[4]],'A2',true,'#4f7a99','complystack'),
    V('v3','CashLane ACH','Cashless payments for cash-heavy retail','ACH and pay-by-bank checkout for dispensaries, with next-day settlement and built-in compliance records.',['Payments & Banking'],[L[0],L[4],L[6]],'A3',false,'#7a5c9e','cashlane'),
    V('v4','LoyaltyLoop','Rewards that bring customers back','Points, tiers and text campaigns that work with your POS. Most stores see repeat visits rise within 60 days.',['Loyalty & Marketing'],[L[0],L[4],L[6]],'A4',false,'#c2743d','loyaltyloop'),
@@ -365,9 +416,8 @@ function homeFor(u){return u.role==='attendee'?'#att-home':u.role==='vendor'?'#v
 function toast(t,err){const el=document.createElement('div');el.className='toast'+(err?' err':'');el.textContent=t;$('#toast').appendChild(el);setTimeout(()=>el.remove(),2600)}
 
 /* ---------------- shared UI bits ---------------- */
-const logoMark=()=>`<div class="logo-mark">${ic('leaf',20)}</div>`;
 function topbar(u,label){
-  return `<div class="top"><div class="brand">${logoMark()}<div>Sage Connect<small>${esc(label)}</small></div></div><button class="avatar" data-a="menu" aria-label="Account">${esc(ini(u.name))}</button></div>`;
+  return `<div class="top"><div class="brand">${logoFull(26)}<span class="prod">Connect</span></div><button class="avatar" data-a="menu" aria-label="Account: ${esc(label)}">${esc(ini(u.name))}</button></div>`;
 }
 function bottomNav(items,cur,prefix){
   return `<nav class="nav">${items.map(i=>`<a href="#${prefix}-${i.k}" class="${cur===i.k?'on':''}"><span class="navdot">${ic(i.i,22)}${i.b?`<span class="badge">${i.b}</span>`:''}</span>${i.l}</a>`).join('')}</nav>`;
@@ -376,9 +426,9 @@ const pill=(t,c='')=>`<span class="pill ${c}">${t}</span>`;
 const vlogo=(v,lg)=>`<div class="logo ${lg?'lg':''}" style="background:${v.color}">${esc(ini(v.name))}</div>`;
 function vcard(v,opt={}){
   const u=me();const bm=(DB.bookmarks[u.id]||[]).includes(v.id);
-  return `<div class="vcard" data-a="openVendor" data-id="${v.id}">${vlogo(v)}<div class="grow"><div class="vname">${esc(v.name)}${v.sponsor?pill('★ Featured','gold'):''}</div><div class="vtag">${esc(v.tagline)}</div>
-   <div class="pills">${v.booth?pill('Booth '+v.booth,'dark'):pill('Booth TBD','grey')}${v.cats.slice(0,2).map(c=>pill(esc(c))).join('')}</div>
-   ${opt.why&&opt.why.length?`<div class="why">${opt.why.slice(0,2).map(w=>`<div>✓ ${esc(w)}</div>`).join('')}</div>`:''}</div>
+  return `<div class="vcard" data-a="openVendor" data-id="${v.id}">${vlogo(v)}<div class="grow"><div class="vname">${esc(v.name)}${v.sponsor?pill('★ Featured','lime'):''}</div><div class="vtag">${esc(v.tagline)}</div>
+   <div class="pills">${v.booth?pill('Booth '+v.booth,'dark'):pill('Booth TBD','grey')}${v.cats.slice(0,1).map(c=>pill(esc(c))).join('')}</div>
+   ${opt.why&&opt.why.length?`<div class="why">${ic('check',13)}<span>${esc(opt.why[0])}</span>${opt.why.length>1?`<span class="more1">+${opt.why.length-1}</span>`:''}</div>`:''}</div>
    <button class="bm ${bm?'on':''}" data-a="bookmark" data-id="${v.id}" aria-label="Save vendor">${ic('star',20)}</button></div>`;
 }
 function empty(icon,t){return `<div class="empty">${ic(icon,34)}<div>${t}</div></div>`}
@@ -388,21 +438,24 @@ function download(name,text){const b=new Blob(['﻿'+text],{type:'text/csv;chars
 
 /* ---------------- LOGIN / REGISTER ---------------- */
 function viewLogin(){
-  return `<div class="shell phone"><div style="overflow-y:auto;flex:1">
-  <div class="login-bg"><div class="logo-mark" style="width:46px;height:46px;border-radius:15px">${ic('leaf',26)}</div>
-   <h1>Hiii Sage Connect</h1><p>Elevate. Empower. Connect.<br><span style="opacity:.85">Meet the right vendors. Capture every lead.</span></p></div>
-  <div style="padding:18px 18px 28px;margin-top:-4px">
+  const role=(r,i,t,d)=>`<button class="role-card" data-a="demo" data-role="${r}"><span class="role-ic">${ic(i)}</span><span class="grow"><b>${t}</b><span>${d}</span></span><span class="chev">›</span></button>`;
+  return `<div class="shell phone"><div class="login">
+  <div class="login-hero">${iii()}${logoFull(46)}
+   <h1>Meet the right vendors.<br>Capture every lead.</h1>
+   <div class="tag">Elevate. Empower. Connect.</div>
+   <div class="evt-chip">${ic('cal',15)} ${esc(DB.event.name)} · ${esc(DB.event.date.replace(/^\w+, /,''))}</div></div>
+  <div class="login-body">
    <form data-form="login">
     <label class="f" style="margin-top:0">Email</label><input class="inp" name="email" type="email" placeholder="you@company.com" autocomplete="username" required>
-    <label class="f">Password</label><input class="inp" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required>
+    <label class="f">Password</label><input class="inp" name="password" type="password" placeholder="Your password" autocomplete="current-password" required>
     ${S.loginErr?`<div class="banner red" style="margin-bottom:0">${esc(S.loginErr)}</div>`:''}
-    <div class="sp"></div><button class="btn primary block" type="submit">Sign in</button>
+    <div class="sp"></div><button class="btn primary block" type="submit" style="padding:13px">Sign in</button>
    </form>
-   <div class="row" style="justify-content:center;margin-top:12px"><span class="sub">New attendee?</span><button class="btn sm" data-a="startReg">Register for the event</button></div>
-   <div class="divider">Demo access · one tap</div>
-   <button class="role-card" data-a="demo" data-role="attendee"><span class="role-ic">${ic('ticket')}</span><span><b>Attendee</b><span>Maya Chen, dispensary owner. Ticket, vendors, matches</span></span></button>
-   <button class="role-card" data-a="demo" data-role="vendor"><span class="role-ic">${ic('scan')}</span><span><b>Vendor</b><span>Jordan at PackRight. Scan leads, notes, export</span></span></button>
-   <button class="role-card" data-a="demo" data-role="admin"><span class="role-ic">${ic('bars')}</span><span><b>Admin / Organizer</b><span>Approve attendees, check-ins, booths, live stats</span></span></button>
+   <div class="row" style="justify-content:center;margin-top:14px"><span class="sub">New to the event?</span><button class="btn sm" data-a="startReg">Register as an attendee</button></div>
+   <div class="demo-panel"><div class="row" style="margin-bottom:10px"><span class="demo-tag">Demo</span><span class="sub grow">Explore without signing in</span></div>
+    ${role('attendee','ticket','Attendee','Maya Chen · ticket, vendors, matches')}
+    ${role('vendor','scan','Vendor','Jordan at PackRight · scan leads, notes, export')}
+    ${role('admin','bars','Admin / Organizer','Approvals, check-in, booths, live stats')}</div>
    <p class="foot-note">Prototype · demo data only · nothing leaves this device</p>
   </div></div></div>`;
 }
@@ -428,7 +481,7 @@ function viewRegister(){
    ${CONSENT.map(([k,l])=>`<div class="toggle-row"><div class="grow"><b>${l}</b></div><label class="sw"><input type="checkbox" data-m="reg.consent.${k}" ${r.consent[k]?'checked':''}><span></span></label></div>`).join('')}</div>
    <p class="sub">Vendors can't see anything else, and there's no blanket sharing with every exhibitor.</p>`;
   const valid=st===1?(r.name&&/\S+@\S+\.\S+/.test(r.email)&&r.pw.length>=4):st===2?(r.business&&r.title):true;
-  return `<div class="shell phone"><div class="top"><button class="btn sm" data-a="${st===1?'logout':'regBack'}">← Back</button><span class="sub">Step ${st} of 4</span></div>
+  return `<div class="shell phone"><div class="top"><button class="btn sm" data-a="${st===1?'logout':'regBack'}">← Back</button>${logoFull(24)}<span class="sub" style="min-width:64px;text-align:right">Step ${st} of 4</span></div>
    <div class="screen"><div class="steps">${[1,2,3,4].map(i=>`<i class="${i<=st?'on':''}"></i>`).join('')}</div>${body}
    <div class="sp"></div><div class="sp"></div>
    <button class="btn primary block" data-a="${st===4?'regSubmit':'regNext'}" ${valid?'':'disabled'}>${st===4?'Submit registration':'Continue'}</button>${S.regErr?`<div class="banner red">${esc(S.regErr)}</div>`:''}</div></div>`;
@@ -447,8 +500,8 @@ function attHome(u){
   let banner='';
   if(u.status==='pending')banner=`<div class="banner gold"><div>${ic('bell',18)}</div><div><b>Your registration is under review.</b><br>The organizer verifies every license. You'll get your QR ticket as soon as you're approved.<div class="sp"></div><button class="btn sm gold" data-a="approveMe"><span class="demo-tag" style="background:#fff3">Demo</span> Approve me instantly</button></div></div>`;
   if(u.status==='rejected')banner=`<div class="banner red"><div><b>Registration not approved.</b> Contact the organizer for help.</div></div>`;
-  return `<h1>Hi, ${esc(u.name.split(' ')[0])} 👋</h1>
-  <div class="hero"><div class="pills" style="margin:0 0 8px">${pill(esc(DB.event.tag),'gold')}</div><h2>${esc(DB.event.name)}</h2><div class="sub" style="margin-top:4px">${esc(DB.event.date)} · ${esc(DB.event.time)}<br>${esc(DB.event.venue)}</div>
+  return `<h1>Hi, ${esc(u.name.split(' ')[0])}</h1>
+  <div class="hero">${iii()}<div class="pills" style="margin:0 0 8px">${pill(esc(DB.event.tag),'lime')}</div><h2>${esc(DB.event.name)}</h2><div class="sub" style="margin-top:4px">${esc(DB.event.date)} · ${esc(DB.event.time)}<br>${esc(DB.event.venue)}</div>
    <div class="row" style="margin-top:14px"><a class="btn light" href="#att-ticket">${ic('ticket',18)} ${u.status==='approved'?'My ticket':'Ticket status'}</a><a class="btn light" href="#att-map">${ic('map',18)} Floor map</a></div></div>
   ${banner}
   ${ann.length?`<div class="sec"><h3>From the organizer</h3></div>${ann.map(a=>`<div class="card"><div class="row" style="align-items:flex-start"><span style="color:var(--s600)">${ic('mega',20)}</span><div><b>${esc(a.title)}</b><div class="sub">${esc(a.body)}</div></div></div></div>`).join('')}`:''}
@@ -466,32 +519,33 @@ function attVendors(u){
   ${list.length?list.map(v=>vcard(v)).join(''):empty('search','No vendors match your search')}`;
 }
 function attMap(u){
-  const mt=new Set(matches(u).map(x=>x.v.id)),bm=new Set(DB.bookmarks[u.id]||[]);const f=S.ui.mapf;
+  const ml=matches(u).slice(0,4);const mt=new Set(matches(u).map(x=>x.v.id)),bm=new Set(DB.bookmarks[u.id]||[]);const f=S.ui.mapf;
   const booths=BOOTHS.map(b=>{const v=DB.vendors.find(x=>x.booth===b.id);
     let fill='#eef2ef',stroke='#cfdad3',txt='#8aa093';
-    if(v){fill='#dbe8df';stroke='#b6cebc';txt='#2f5d46'}
-    if(v&&(f==='match'&&mt.has(v.id)||f==='all'&&mt.has(v.id))){fill='#bfe0c9';stroke='#2f5d46'}
+    if(v){fill='#e6f2d8';stroke='#c3dca6';txt='#2f7a33'}
+    if(v&&(f==='match'&&mt.has(v.id)||f==='all'&&mt.has(v.id))){fill='#c8e6a0';stroke='#2f7a33'}
     if(v&&bm.has(v.id)&&(f==='saved'||f==='all')){fill='#fbf2dc';stroke='#d9a441'}
     if(f==='match'&&v&&!mt.has(v.id)){fill='#f1f4f2';stroke='#dde6e0';txt='#b0c0b6'}
     if(f==='saved'&&v&&!bm.has(v.id)){fill='#f1f4f2';stroke='#dde6e0';txt='#b0c0b6'}
-    return `<g class="booth" data-a="booth" data-id="${b.id}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${stroke==='#2f5d46'||stroke==='#d9a441'?2.5:1.5}"/>
+    return `<g class="booth" data-a="booth" data-id="${b.id}"><rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="9" fill="${fill}" stroke="${stroke}" stroke-width="${stroke==='#2f7a33'||stroke==='#d9a441'?2.5:1.5}"/>
      <text x="${b.x+b.w/2}" y="${b.y+22}" text-anchor="middle" font-size="11" font-weight="700" fill="${txt}">${b.id}</text>
      ${v?`<text x="${b.x+b.w/2}" y="${b.y+42}" text-anchor="middle" font-size="12" font-weight="800" fill="${v.color}">${esc(ini(v.name))}</text>`:`<text x="${b.x+b.w/2}" y="${b.y+42}" text-anchor="middle" font-size="9" fill="#a3b5aa">open</text>`}</g>`}).join('');
   return `<h1>Floor map</h1><p class="sub">Tap a booth to see the vendor.</p>
   <div class="chips"><button class="chip ${f==='all'?'on':''}" data-a="mapf" data-f="all">Everything</button><button class="chip ${f==='match'?'on':''}" data-a="mapf" data-f="match">Matched for me</button><button class="chip ${f==='saved'?'on':''}" data-a="mapf" data-f="saved">Saved</button></div>
   <div class="mapwrap"><svg viewBox="0 0 360 372" role="img" aria-label="Expo floor map">
-   <rect x="22" y="14" width="316" height="44" rx="10" fill="#2f5d46"/><text x="180" y="41" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" letter-spacing="2">MAIN STAGE</text>
+   <rect x="22" y="14" width="316" height="44" rx="10" fill="#2f7a33"/><text x="180" y="41" text-anchor="middle" fill="#fff" font-size="13" font-weight="700" letter-spacing="2">MAIN STAGE</text>
    ${booths}
-   <rect x="22" y="354" width="150" height="14" rx="6" fill="#d3e3d8"/><text x="97" y="365" text-anchor="middle" font-size="9" font-weight="700" fill="#2f5d46">ENTRANCE · CHECK-IN</text>
+   <rect x="22" y="354" width="150" height="14" rx="6" fill="#d9ecc7"/><text x="97" y="365" text-anchor="middle" font-size="9" font-weight="700" fill="#2f7a33">ENTRANCE · CHECK-IN</text>
    <rect x="188" y="354" width="150" height="14" rx="6" fill="#eef2ef"/><text x="263" y="365" text-anchor="middle" font-size="9" font-weight="700" fill="#8aa093">LOUNGE &amp; FOOD</text></svg>
-   <div class="legend"><span><i style="background:#bfe0c9;border:1.5px solid #2f5d46"></i>Matched</span><span><i style="background:#fbf2dc;border:1.5px solid #d9a441"></i>Saved</span><span><i style="background:#dbe8df"></i>Vendor</span><span><i style="background:#eef2ef"></i>Open</span></div></div>`;
+   <div class="legend"><span><i style="background:#c8e6a0;border:1.5px solid #2f7a33"></i>Matched</span><span><i style="background:#fbf2dc;border:1.5px solid #d9a441"></i>Saved</span><span><i style="background:#e6f2d8"></i>Vendor</span><span><i style="background:#eef2ef"></i>Open</span></div></div>
+  ${ml.length?`<div class="sec"><h3>Your matches on the floor</h3></div>${ml.map(x=>`<button class="tile" data-a="openVendor" data-id="${x.v.id}"><div class="logo" style="background:${x.v.color};width:38px;height:38px;font-size:13px;border-radius:11px">${esc(ini(x.v.name))}</div><span class="grow"><b>${esc(x.v.name)}</b><span class="sub" style="display:block">${esc(x.why[0])}</span></span>${pill('Booth '+x.v.booth,'dark')}</button>`).join('')}`:''}`;
 }
 function qrSvg(text){const q=qrcode(0,'M');q.addData(text);q.make();return q.createSvgTag({scalable:true,margin:0})}
 function attTicket(u){
   if(u.status!=='approved')return `<h1>My ticket</h1><div class="card" style="text-align:center;padding:30px 20px"><div style="color:var(--gold)">${ic('lock',40)}</div><h2 style="margin-top:8px">${u.status==='pending'?'Waiting for approval':'Not approved'}</h2><p class="sub" style="margin-top:6px">${u.status==='pending'?'The organizer is verifying your license. Your QR ticket appears here the moment you\'re approved.':'Please contact the organizer.'}</p>
    ${u.status==='pending'?`<div class="sp"></div><button class="btn gold" data-a="approveMe"><span class="demo-tag" style="background:#fff3">Demo</span> Approve me instantly</button>`:''}</div>`;
   const shared=CONSENT.filter(([k])=>u.consent[k]).map(([,l])=>l);
-  return `<h1>My ticket</h1><div class="ticket" style="margin-top:10px"><div class="ticket-top"><div class="pills" style="margin:0 0 8px">${statusPill(u)}${u.checkedInAt?pill('Checked in · '+fmtT(u.checkedInAt),'gold'):''}</div><h2>${esc(DB.event.name)}</h2><div class="sub" style="color:#cfe3d6">${esc(DB.event.date)} · ${esc(DB.event.venue)}</div></div>
+  return `<h1>My ticket</h1><div class="ticket" style="margin-top:10px"><div class="ticket-brand">${logoFull(24)}<span class="pill dark">ADMIT ONE</span></div><div class="ticket-top">${iii()}<div class="pills" style="margin:0 0 8px">${statusPill(u)}${u.checkedInAt?pill('Checked in · '+fmtT(u.checkedInAt),'gold'):''}</div><h2>${esc(DB.event.name)}</h2><div class="sub" style="color:#cfe3d6">${esc(DB.event.date)} · ${esc(DB.event.venue)}</div></div>
    <div class="ticket-body"><div class="qr">${qrSvg('HSC|'+u.code)}</div><div class="ticket-code">${esc(u.code)}</div><p class="sub" style="margin-top:6px">Show at the door. Let vendors scan it to connect.</p></div>
    <div class="ticket-perf"></div><div class="ticket-foot"><div><small>Attendee</small><b>${esc(u.name)}</b><div class="sub">${esc(u.business)}</div></div><div style="text-align:right"><small>License</small><b>${esc(u.license.split(' / ')[0])}</b></div></div></div>
   <div class="banner green" style="margin-top:14px"><div>${ic('lock',18)}</div><div><b>Vendors who scan you receive:</b> name, business${shared.length?', '+shared.map(s=>s.toLowerCase()).join(', '):''}.<br><a class="more" href="#att-me" style="font-weight:700;text-decoration:underline">Change what's shared</a></div></div>`;
@@ -511,8 +565,8 @@ function attMe(u){
 function vendorSheet(id){
   const u=me(),v=vend(id);if(!v)return'';const bm=(DB.bookmarks[u.id]||[]).includes(v.id);
   const m=u.role==='attendee'?matches(u).find(x=>x.v.id===v.id):null;const mt=DB.meetings.find(x=>x.attendeeId===u.id&&x.vendorId===v.id);
-  return `<div class="row" style="align-items:flex-start;gap:14px">${vlogo(v,1)}<div class="grow"><h2>${esc(v.name)}</h2><div class="vtag">${esc(v.tagline)}</div><div class="pills">${v.sponsor?pill('★ Featured sponsor','gold'):''}${pill(v.booth?'Booth '+v.booth:'Booth TBD','dark')}</div></div></div>
-   ${m?`<div class="why" style="margin-top:14px;font-size:13.5px"><b>Why this match</b>${m.why.map(w=>`<div>✓ ${esc(w)}</div>`).join('')}</div>`:''}
+  return `<div class="row" style="align-items:flex-start;gap:14px">${vlogo(v,1)}<div class="grow"><h2>${esc(v.name)}</h2><div class="vtag">${esc(v.tagline)}</div><div class="pills">${v.sponsor?pill('★ Featured sponsor','lime'):''}${pill(v.booth?'Booth '+v.booth:'Booth TBD','dark')}</div></div></div>
+   ${m?`<div class="why-box"><b>Why this match</b>${m.why.map(w=>`<div>✓ ${esc(w)}</div>`).join('')}</div>`:''}
    <p style="margin:14px 0">${esc(v.desc)}</p><div class="pills" style="margin:0 0 14px">${v.cats.map(c=>pill(esc(c))).join('')}</div>
    <div class="card" style="box-shadow:none;border:1px solid var(--line)"><div class="share-line"><span class="k">Web</span>${esc(v.website)}</div><div class="share-line"><span class="k">Email</span>${esc(v.email)}</div><div class="share-line"><span class="k">Phone</span>${esc(v.phone)}</div></div>
    <div class="row wrap">${u.role==='attendee'?(mt?`<div class="btn block" style="cursor:default">${ic('cal',18)} Meeting ${mt.status==='confirmed'?'confirmed':'requested'} · ${esc(mt.slot)}</div>`:`<button class="btn primary grow" data-a="meetPick" data-id="${v.id}">${ic('cal',18)} Request meeting</button>`):''}
@@ -530,7 +584,7 @@ function viewVendor(tab){
   const u=me(),v=myVendor();const pendingM=DB.meetings.filter(m=>m.vendorId===v.id&&m.status==='requested').length;
   const nav=[{k:'home',l:'Dashboard',i:'bars',b:pendingM||''},{k:'scan',l:'Scan',i:'scan'},{k:'leads',l:'Leads',i:'list'},{k:'booth',l:'Booth',i:'store'}];
   let body=tab==='scan'?venScan(v):tab==='leads'?venLeads(v):tab==='booth'?venBooth(v):venHome(u,v);
-  return `<div class="shell phone">${topbar(u,'Vendor · '+v.name)}<div class="screen">${body}</div>${bottomNav(nav,nav.some(n=>n.k===tab)?tab:'home','ven')}</div>`;
+  return `<div class="shell phone">${topbar(u,'Vendor')}<div class="screen">${body}</div>${bottomNav(nav,nav.some(n=>n.k===tab)?tab:'home','ven')}</div>`;
 }
 const vLeads=v=>DB.leads.filter(l=>l.vendorId===v.id).sort((a,b)=>b.at-a.at);
 function venHome(u,v){
@@ -609,10 +663,15 @@ function manualSheet(){
 /* ---------------- ADMIN ---------------- */
 function viewAdmin(tab){
   const u=me();const pend=DB.users.filter(x=>x.role==='attendee'&&x.status==='pending').length;
-  const tabs=[['overview','Overview'],['approvals','Approvals'+(pend?` (${pend})`:'')],['checkin','Check-in'],['vendors','Vendors & booths'],['announce','Announcements'],['activity','Activity']];
+  const tabs=[['overview','Overview','bars'],['approvals','Approvals','checkc'],['checkin','Check-in','ticket'],['vendors','Vendors & booths','store'],['announce','Announcements','mega'],['activity','Activity','activity']];
   const cur=tabs.some(t=>t[0]===tab)?tab:'overview';
   const body={overview:admOverview,approvals:admApprovals,checkin:admCheckin,vendors:admVendors,announce:admAnnounce,activity:admActivity}[cur]();
-  return `<div class="shell wide">${topbar(u,'Organizer console · '+DB.event.name)}<div class="atabs">${tabs.map(([k,l])=>`<a href="#adm-${k}" class="${cur===k?'on':''}">${l}</a>`).join('')}</div><div class="screen">${body}</div></div>`;
+  const side=`<aside class="side"><div class="side-brand">${logoFull(32)}<span class="prod">Connect · Organizer</span></div>
+   <nav>${tabs.map(([k,l,i])=>`<a href="#adm-${k}" class="${cur===k?'on':''}">${ic(i,19)}<span>${l}</span>${k==='approvals'&&pend?`<b class="cnt">${pend}</b>`:''}</a>`).join('')}</nav>
+   <div class="side-foot"><div class="evt">${iii()}<small>Event</small><b>${esc(DB.event.name)}</b><span>${esc(DB.event.date)}</span></div>
+   <button class="side-user" data-a="menu"><span class="avatar">${esc(ini(u.name))}</span><span><b>${esc(u.name)}</b><small>Organizer · switch role</small></span></button></div></aside>`;
+  const mob=`<div class="mtop">${topbar(u,'Organizer')}<div class="atabs">${tabs.map(([k,l])=>`<a href="#adm-${k}" class="${cur===k?'on':''}">${l}${k==='approvals'&&pend?` (${pend})`:''}</a>`).join('')}</div></div>`;
+  return `<div class="shell wide adm">${side}<main class="main">${mob}<div class="screen">${body}</div></main></div>`;
 }
 const attendees=()=>DB.users.filter(x=>x.role==='attendee');
 function bars(items){const mx=Math.max(1,...items.map(i=>i[1]));return items.map(([l,n])=>`<div class="bar-row"><span class="lbl" title="${esc(l)}">${esc(l)}</span><span class="bar"><i style="width:${n/mx*100}%"></i></span><b>${n}</b></div>`).join('')}

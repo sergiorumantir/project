@@ -11,3 +11,5 @@ Roles (one-tap demo buttons on the login screen, or the account menu to switch l
 Typed logins (password `demo`): attendee@demo.com, vendor@demo.com, admin@demo.com
 
 To link from the marketing site, point the "Login" button at `/sage-connect/`.
+
+Branding: logo assets in `assets/` come from the Hiii Sage logo (full lockup + icon). Palette: lime `#8bc43f` to green `#3a8a3a`, buttons `#2f7a33`, black text. Font: Figtree (bundled).
