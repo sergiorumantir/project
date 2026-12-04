@@ -792,7 +792,7 @@ const A={
   delAnn(d){DB.announcements=DB.announcements.filter(x=>x.id!==d.id);save();render()},
   exportAtt(){const rows=[['Name','Business','Title','License','Status','Checked in','Email','Phone']];attendees().forEach(a=>rows.push([a.name,a.business,a.title,a.license,a.status,a.checkedInAt?fmtT(a.checkedInAt):'',a.email,a.phone||'']));exportFile('attendees.csv',csv(rows),rows.length-1)},
   exportReport(){const rows=[['Vendor','Booth','Leads captured','Hot leads','Meetings']];DB.vendors.forEach(v=>{const l=DB.leads.filter(x=>x.vendorId===v.id&&synced(x));rows.push([v.name,v.booth,l.length,l.filter(x=>x.temp==='hot').length,DB.meetings.filter(m=>m.vendorId===v.id).length])});exportFile('event-report.csv',csv(rows),rows.length-1)},
-  dlFile(){try{download(S.sheet.name,S.sheet.text);toast('Download started')}catch(e){toast('Download blocked. Use Copy instead','err')}},
+  dlFile(){try{download(S.sheet.name,S.sheet.text);toast('Download started. If nothing saves, tap Copy and paste into Excel or Sheets')}catch(e){toast('Download blocked. Use Copy instead','err')}},
   copyCsv(){const t=S.sheet.text;const fb=()=>{const b=$('#csvbox');if(b){b.focus();b.select();try{document.execCommand('copy');toast('Copied')}catch(e){toast('Select the text and copy','err')}}};
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(()=>toast('Copied to clipboard'),fb)}else fb()}
 };
