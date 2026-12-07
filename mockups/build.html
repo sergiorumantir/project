@@ -1,0 +1,67 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+@page{size:1280px 720px;margin:0}
+*{box-sizing:border-box;margin:0}
+body{font-family:Manrope,"Helvetica Neue",Arial,sans-serif;color:#0b2a1c}
+.pg{width:1280px;height:720px;page-break-after:always;position:relative;overflow:hidden;background:#f8f4ec;padding:48px 64px}
+.dark{background:#0a2a1b;color:#f8f4ec}
+h1,h2{font-family:Fraunces,Georgia,serif;font-weight:400}
+h1{font-size:76px;line-height:1.02}h1 em{color:#7ee35a}
+h2{font-size:40px}
+.eyebrow{letter-spacing:.2em;text-transform:uppercase;font-size:13px;color:#4fbf3a;font-weight:700;margin-bottom:10px}
+.sub{font-size:17px;color:#4a5f53;margin-top:6px;max-width:640px}
+.row{display:flex;gap:36px;justify-content:center;align-items:flex-start;margin-top:26px}
+.cap{text-align:center;font-size:14px;margin-top:14px;max-width:240px;line-height:1.35}
+.cap b{display:block;font-size:15px}
+.phone{width:222px;height:480px;border-radius:34px;background:#111;padding:8px;box-shadow:0 18px 40px rgba(10,42,27,.25)}
+.phone .s{width:100%;height:100%;border-radius:27px;overflow:hidden;background:#fff;position:relative}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.phone .s:before{content:"";position:absolute;top:7px;left:50%;width:56px;height:14px;margin-left:-28px;background:#111;border-radius:9px;z-index:2}
+.lap{width:var(--w);}
+.lap .scr{background:#111;border-radius:12px 12px 0 0;padding:9px 9px 6px}
+.lap .scr img{width:100%;display:block;border-radius:3px}
+.lap .base{height:11px;background:linear-gradient(#cfd3d0,#aeb3b0);border-radius:0 0 14px 14px;margin:0 -16px;box-shadow:0 14px 26px rgba(10,42,27,.22)}
+.tag{display:inline-block;background:#7ee35a;color:#0a2a1b;font-weight:700;font-size:12px;padding:4px 12px;border-radius:99px;margin-right:8px}
+.top{display:flex;justify-content:space-between;align-items:flex-end}
+.foot{position:absolute;bottom:20px;left:64px;right:64px;font-size:11px;color:#7a8a80;display:flex;justify-content:space-between}
+.roles{display:flex;gap:20px;margin-top:44px}
+.roles div{border:1px solid #2b5a40;border-radius:16px;padding:18px 22px;width:250px;font-size:15px}
+.roles b{display:block;font-family:Fraunces,Georgia,serif;font-weight:400;font-size:24px;color:#7ee35a;margin-bottom:4px}
+</style></head><body>
+
+<div class="pg dark"><div class="eyebrow">Product mockups</div>
+<h1 style="margin-top:80px">Hiii Sage.<br><em>The right people.<br>In the right room.</em></h1>
+<p class="sub" style="color:#c9d6cd;font-size:19px;margin-top:22px">Event networking: register, get approved, get a QR ticket. Vendors scan to capture leads. Attendees see who scanned them.</p>
+<div class="roles" style="position:absolute;right:64px;bottom:56px;margin:0"><div><b>Attendee</b>Phone</div><div><b>Vendor</b>Phone + desktop</div><div><b>Organizer</b>Desktop</div></div></div>
+
+<div class="pg"><div class="top"><div><div class="eyebrow">Attendee · phone</div><h2>Your ticket, your vendors, your connections</h2>
+<p class="sub">A QR ticket for the door and for vendors. Picks matched to your needs. A private record of who scanned you.</p></div></div>
+<div class="row">
+<div><div class="phone"><div class="s"><img src="img/a-ticket.webp"></div></div><div class="cap"><b>My ticket</b>Approved, with QR code</div></div>
+<div><div class="phone"><div class="s"><img src="img/a-vendors.webp"></div></div><div class="cap"><b>Vendors</b>Picked for you, Saved tab, private notes</div></div>
+<div><div class="phone"><div class="s"><img src="img/a-connections.webp"></div></div><div class="cap"><b>Connections</b>Companies that scanned you</div></div>
+<div><div class="phone"><div class="s"><img src="img/a-account.webp"></div></div><div class="cap"><b>My account</b>Profile and share toggles</div></div>
+</div></div>
+
+<div class="pg"><div class="eyebrow">Vendor · phone and desktop</div><h2>Scan a ticket, capture a lead</h2>
+<p class="sub">Hot, Warm or Cold interest, notes with dictation, and CSV export. Manage the company page from the desktop.</p>
+<div class="row" style="align-items:center;gap:34px;margin-top:20px">
+<div><div class="phone"><div class="s"><img src="img/v-scan.webp"></div></div><div class="cap"><b>Scan</b>Phone, at the booth</div></div>
+<div><div class="phone"><div class="s"><img src="img/v-leads.webp"></div></div><div class="cap"><b>Leads</b>Interest at a glance</div></div>
+<div><div class="lap" style="--w:560px"><div class="scr"><img src="img/v-leads-d.webp"></div><div class="base"></div></div><div class="cap" style="max-width:none"><b>Leads, desktop</b>Search, filter, Export</div></div>
+</div></div>
+
+<div class="pg"><div class="eyebrow">Vendor · desktop</div><h2>Company page and team</h2>
+<p class="sub">Profile, team members and the events a vendor is part of.</p>
+<div class="row" style="margin-top:30px"><div><div class="lap" style="--w:820px"><div class="scr"><img src="img/v-team-d.webp"></div><div class="base"></div></div></div></div></div>
+
+<div class="pg"><div class="eyebrow">Organizer · desktop</div><h2>Approve people, place vendors</h2>
+<p class="sub">Event pages: Dashboard, Check in, Attendees, Vendors, Maps, Leads, Settings. Administration spans every event.</p>
+<div class="row" style="gap:50px;margin-top:34px">
+<div><div class="lap" style="--w:540px"><div class="scr"><img src="img/o-attendees.webp"></div><div class="base"></div></div><div class="cap" style="max-width:none"><b>Attendees</b>Pending, Approved, Checked in, Declined</div></div>
+<div><div class="lap" style="--w:540px"><div class="scr"><img src="img/o-maps.webp"></div><div class="base"></div></div><div class="cap" style="max-width:none"><b>Maps</b>Assign vendors to booths</div></div>
+</div></div>
+
+<div class="pg dark" style="display:flex;flex-direction:column;justify-content:center"><div class="eyebrow">Want to see it live?</div>
+<h1 style="font-size:64px">Let's walk through<br><em>the real app.</em></h1>
+<p class="sub" style="color:#c9d6cd;font-size:19px;margin-top:22px">hiiisage.mysoftr.app</p></div>
+</body></html>
